@@ -90,3 +90,25 @@ PIT-ийн тайлангаас (`target/pit-reports/.../ScholarshipCalculator.j
 **Дүн:** 46 амьд мутантын **46 нь "Тест дутуу"**, **Equivalent = 0**. Бүгд кодын бодит зан төлөвийг (буцаах утга эсвэл exception) өөрчилдөг бөгөөд үүнийг хэсэг B-ийн тестүүд бүгдийг нь алснаар баталсан (`results/pit-B2.txt`: 63/63). Ангиллаар: 28 нь сул assertion-ээс (return value / removed conditional / math / switch → B1-ээр алагдсан), 18 нь заагийн утга дутуугаас (conditional boundary + зарим removed conditional → B2-оор алагдсан).
 
 ---
+
+## Хэсэг B: Тестүүдээ хүчтэй болгох
+
+### B1 — Assertion-уудыг яг утгын болгох
+
+Starter-ийн **оролтуудыг яг хэвээр** үлдээж, зөвхөн assertion-уудыг сольсон (commit "B1"):
+
+| Тест | Өмнө | Дараа |
+|---|---|---|
+| `letterGrade_returnsSomethingForAllRanges` | `assertNotNull(calc.letterGrade(95))` | `assertEquals("A", calc.letterGrade(95))` (85→"B", 75→"C", 65→"D", 30→"F") |
+| `gpa_isAlwaysInRange` | `assertTrue(g1 >= 0 && g1 <= 4)` | `assertEquals(3.5, g1, 1e-9)`, `1.5`, `0.0` |
+| `scholarship_isAlwaysValidPercent` | `assertTrue(s1 >= 0 && s1 <= 100)` | `assertEquals(100, s1)`, `70`, `50`, `0`, `0` |
+
+`results/pit-B1.txt`:
+
+```
+>> Generated 63 mutations Killed 45 (71%)
+>> Mutations with no coverage 0. Test strength 71%
+```
+
+Үлдсэн 18 амьд мутант бүгд заагийн утга (conditional boundary) болон starter-т байхгүй оролттой холбоотой — assertion-ыг чангалах нь хангалтгүй, шинэ оролт хэрэгтэй.
+
