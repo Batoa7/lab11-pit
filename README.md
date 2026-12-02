@@ -112,3 +112,41 @@ Starter-ийн **оролтуудыг яг хэвээр** үлдээж, зөвх
 
 Үлдсэн 18 амьд мутант бүгд заагийн утга (conditional boundary) болон starter-т байхгүй оролттой холбоотой — assertion-ыг чангалах нь хангалтгүй, шинэ оролт хэрэгтэй.
 
+### B2 — Заагийн утгын тестүүд нэмэх
+
+13 шинэ тест нэмсэн (нийт 19 тест):
+
+| Тест | Шалгасан заагууд |
+|---|---|
+| `letterGrade_boundary_90/80/70/60` | 90/89.99, 80/79.99, 70/69.99, 60/59.99 |
+| `letterGrade_inputLimits_0_and_100_areValid` | 0 → "F", 100 → "A" |
+| `letterGrade_justOutsideLimits_throw` | −0.01, 100.01 → exception |
+| `gpa_eachLetter_singleScore` | switch-ийн бүх үсэг: A=4, B=3, C=2, D=1, F=0 |
+| `gpa_allLetters_average` | (100, 89.99, 79.99, 69.99, 0) → 2.0 |
+| `scholarship_boundary_38_15` | (3.8,15)→100, (3.79,15)→70, (3.8,14)→70 |
+| `scholarship_boundary_34_12` | (3.4,12)→70, (3.39,12)→50, (3.4,11)→50 |
+| `scholarship_boundary_30` | (3.0,0)→50, (2.99,20)→0 |
+| `scholarship_inputLimits_areValid` | gpa 0, gpa 4, credits 0; зөрчилтэй → 0 |
+| `scholarship_justOutsideLimits_throw` | gpa −0.01, 4.01 → exception |
+
+`results/pit-B2.txt`:
+
+```
+>> Line Coverage (for mutated classes only): 25/25 (100%)
+>> Generated 63 mutations Killed 63 (100%)
+>> Mutations with no coverage 0. Test strength 100%
+```
+
+![PIT B2 эцсийн тайлан](images/pit-B2.png)
+
+### Гурван хэмжилтийн явц
+
+| Хэмжилт | Тест | Файл | Killed | Mutation coverage | Test strength |
+|---|---|---|---|---|---|
+| Эхлэл (starter) | 6 | `results/pit-start.txt` | 17 / 63 | **27%** | 27% |
+| B1-ийн дараа | 6 | `results/pit-B1.txt` | 45 / 63 | **71%** | 71% |
+| B2-ийн дараа (эцсийн) | 19 | `results/pit-B2.txt` | 63 / 63 | **100%** | 100% |
+
+Зорилт (≥ 85%) биелсэн. Equivalent мутант үлдээгүй тул Test Strength мөн 100%.
+
+---
